@@ -40,6 +40,11 @@
 	<!-- iOS shows this before accessing the local network to reach the TV. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Soma needs the local network to communicate with your TV.</string>
+	<!-- Voice dictation for the "Send text" feature. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Soma uses the microphone so you can dictate text to send to your TV.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Soma transcribes your speech into text to send to your TV.</string>
 	<!-- Allow local ws:// access while keeping ATS defaults for non-local requests. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

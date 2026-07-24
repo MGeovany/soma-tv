@@ -19,6 +19,7 @@
 		AA0000000000000000000017 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000017 /* SettingsStore.swift */; };
 		AA0000000000000000000018 /* WakeOnLAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000018 /* WakeOnLAN.swift */; };
 		AA0000000000000000000019 /* SleepTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000019 /* SleepTimer.swift */; };
+		AA0000000000000000000029 /* SpeechDictator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000029 /* SpeechDictator.swift */; };
 		AA000000000000000000001A /* GlobalHotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001A /* GlobalHotKeyManager.swift */; };
 		AA000000000000000000001B /* TVControllerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001B /* TVControllerViewModel.swift */; };
 		AA000000000000000000001C /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001C /* MenuBarView.swift */; };
@@ -51,6 +52,7 @@
 		BB0000000000000000000013 /* ConnectionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionState.swift; sourceTree = "<group>"; };
 		BB0000000000000000000014 /* HotKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeys.swift; sourceTree = "<group>"; };
 		BB0000000000000000000015 /* SamsungTVClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamsungTVClient.swift; sourceTree = "<group>"; };
+		BB0000000000000000000029 /* SpeechDictator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechDictator.swift; sourceTree = "<group>"; };
 		BB0000000000000000000016 /* DeviceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceStore.swift; sourceTree = "<group>"; };
 		BB0000000000000000000028 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
 		BB0000000000000000000017 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 				BB0000000000000000000019 /* SleepTimer.swift */,
 				BB000000000000000000001A /* GlobalHotKeyManager.swift */,
 				BB0000000000000000000028 /* SoundEffects.swift */,
+				BB0000000000000000000029 /* SpeechDictator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -276,6 +279,7 @@
 				AA0000000000000000000017 /* SettingsStore.swift in Sources */,
 				AA0000000000000000000018 /* WakeOnLAN.swift in Sources */,
 				AA0000000000000000000019 /* SleepTimer.swift in Sources */,
+				AA0000000000000000000029 /* SpeechDictator.swift in Sources */,
 				AA000000000000000000001A /* GlobalHotKeyManager.swift in Sources */,
 				AA000000000000000000001B /* TVControllerViewModel.swift in Sources */,
 				AA00000000000000000000BB /* ContentView.swift in Sources */,

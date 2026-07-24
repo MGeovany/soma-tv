@@ -29,6 +29,11 @@
 	<!-- macOS 14+: prompt shown before accessing the local network. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Soma necesita la red local para comunicarse con el televisor.</string>
+	<!-- Voice dictation for the "Send text" feature. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Soma uses the microphone so you can dictate text to send to your TV.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Soma transcribes your speech into text to send to your TV.</string>
 	<!-- Allow ws:// (and wss:// with the TV's self-signed cert) on the LAN. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>
