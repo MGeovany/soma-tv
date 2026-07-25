@@ -122,7 +122,7 @@ struct DeviceFormView: View {
             }
             .navigationTitle("TV")
             .navigationBarTitleDisplayMode(.inline)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(.light)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

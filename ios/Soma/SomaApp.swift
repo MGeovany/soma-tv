@@ -13,12 +13,12 @@ struct SomaApp: App {
         }
     }
 
-    /// Dark, translucent tab bar to match the glass UI.
+    /// Light, translucent tab bar to match the soft UI.
     private static func configureAppearance() {
         let appearance = UITabBarAppearance()
         appearance.configureWithTransparentBackground()
-        appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
-        appearance.backgroundColor = UIColor(white: 0.02, alpha: 0.6)
+        appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialLight)
+        appearance.backgroundColor = UIColor(red: 0.91, green: 0.92, blue: 0.95, alpha: 0.65)
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
     }
