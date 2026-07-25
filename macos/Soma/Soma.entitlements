@@ -7,5 +7,8 @@
     <!-- Required so the app can open outgoing WebSocket connections. -->
     <key>com.apple.security.network.client</key>
     <true/>
+    <!-- Required for voice dictation (microphone input). -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
 </dict>
 </plist>

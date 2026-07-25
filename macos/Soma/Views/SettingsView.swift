@@ -102,7 +102,7 @@ private struct SettingsShortcutRow: View {
 private struct SettingsDivider: View {
     var body: some View {
         Rectangle()
-            .fill(Theme.border)
+            .fill(Theme.shadowDark.opacity(0.12))
             .frame(height: 1)
             .padding(.vertical, 6)
     }
@@ -139,11 +139,12 @@ private struct SleepTimerSection: View {
             .padding(.vertical, 8)
             .background(
                 RoundedRectangle(cornerRadius: Theme.radiusInput, style: .continuous)
-                    .fill(Color.white.opacity(0.04))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: Theme.radiusInput, style: .continuous)
-                    .strokeBorder(Theme.border, lineWidth: 1)
+                    .fill(
+                        LinearGradient(colors: [Theme.faceTop, Theme.faceBottom],
+                                       startPoint: .topLeading,
+                                       endPoint: .bottomTrailing)
+                    )
+                    .softShadow()
             )
         } else {
             VStack(spacing: 10) {

@@ -25,7 +25,7 @@ struct ShortcutRecorder: View {
             .background(
                 GlassButtonBackground(
                     cornerRadius: 8,
-                    accent: isRecording,
+                    tint: isRecording ? .accent : .neutral,
                     pressed: isRecording
                 )
             )

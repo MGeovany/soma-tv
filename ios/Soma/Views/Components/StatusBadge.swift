@@ -1,15 +1,22 @@
 import SwiftUI
 
-/// Connection / authorization / error state as a glass pill. Connected shows a
-/// status dot; connecting shows a spinner; other states show an icon.
+/// Connection state as a minimal inline badge.
 struct StatusBadge: View {
     let state: ConnectionState
 
     var body: some View {
+        if state.isConnected {
+            EmptyView()
+        } else {
+            badge
+        }
+    }
+
+    private var badge: some View {
         HStack(spacing: 8) {
             leading
             Text(state.title)
-                .font(Theme.ui(12, weight: .semibold))
+                .font(Theme.ui(12, weight: .medium))
                 .foregroundColor(tint)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -19,12 +26,8 @@ struct StatusBadge: View {
         .padding(.vertical, 9)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: Theme.radiusInput, style: .continuous)
-                .fill(Color.white.opacity(0.06))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.radiusInput, style: .continuous)
-                .strokeBorder(tint.opacity(0.28), lineWidth: 1)
+            RoundedRectangle(cornerRadius: Theme.radiusButton, style: .continuous)
+                .fill(tint.opacity(0.08))
         )
         .animation(.default, value: state)
     }
