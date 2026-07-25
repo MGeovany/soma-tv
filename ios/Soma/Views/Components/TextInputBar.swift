@@ -46,6 +46,9 @@ struct TextInputBar: View {
         .onChange(of: dictator.transcript) { newValue in
             text = newValue
         }
+        .onDisappear {
+            dictator.stop()
+        }
     }
 
     private func send() {

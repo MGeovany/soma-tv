@@ -84,8 +84,7 @@ final class SpeechDictator: ObservableObject {
     }
 
     private func beginSession() throws {
-        task?.cancel()
-        task = nil
+        stop()
 
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
