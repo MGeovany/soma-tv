@@ -51,7 +51,7 @@ struct SettingsView: View {
                 }
 
                 SectionCard("About") {
-                    Text("Soma uses Samsung's local WebSocket protocol. Unsupported features show a notice on the control screen.")
+                    Text("Soma TV Remote uses Samsung's local WebSocket protocol. Unsupported features show a notice on the control screen.")
                         .font(Theme.caption(11))
                         .foregroundColor(Theme.textMuted)
                         .frame(maxWidth: .infinity, alignment: .leading)

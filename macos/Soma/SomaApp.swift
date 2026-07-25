@@ -15,7 +15,7 @@ struct SomaApp: App {
         .menuBarExtraStyle(.window)
 
         // Main window for configuration and device selection.
-        Window("Soma", id: "main") {
+        Window("Soma TV Remote", id: "main") {
             ContentView(vm: vm)
         }
         .defaultSize(width: Theme.windowWidth, height: 620)

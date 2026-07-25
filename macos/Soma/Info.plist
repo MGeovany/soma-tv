@@ -14,6 +14,8 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Soma TV Remote</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -28,12 +30,12 @@
 	<string></string>
 	<!-- macOS 14+: prompt shown before accessing the local network. -->
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Soma necesita la red local para comunicarse con el televisor.</string>
+	<string>Soma TV Remote necesita la red local para comunicarse con el televisor.</string>
 	<!-- Voice dictation for the "Send text" feature. -->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Soma usa el micrófono para dictar texto y enviarlo al televisor.</string>
+	<string>Soma TV Remote usa el micrófono para dictar texto y enviarlo al televisor.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Soma transcribe tu voz a texto para enviarlo al televisor.</string>
+	<string>Soma TV Remote transcribe tu voz a texto para enviarlo al televisor.</string>
 	<!-- Allow ws:// (and wss:// with the TV's self-signed cert) on the LAN. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

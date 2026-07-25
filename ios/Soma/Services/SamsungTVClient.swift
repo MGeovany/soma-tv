@@ -29,7 +29,7 @@ final class SamsungTVClient: NSObject {
     }()
 
     // Name shown on the TV's authorization prompt. Sent Base64-encoded.
-    private let appName = "Soma"
+    private let appName = "Soma TV Remote"
     private var device: TVDevice?
 
     // Automatic reconnection with capped exponential backoff.
