@@ -34,6 +34,7 @@ enum RemoteKey: String {
     case channelUp   = "KEY_CHUP"
     case channelDown = "KEY_CHDOWN"
     case channelList = "KEY_CH_LIST"
+    case preChannel  = "KEY_PRECH"
 
     // Power
     case power = "KEY_POWER"

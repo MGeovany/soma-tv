@@ -43,7 +43,7 @@ struct TextInputBar: View {
             }
         }
         .onChange(of: dictator.transcript) { newValue in
-            if !newValue.isEmpty { text = newValue }
+            text = newValue
         }
         .onDisappear {
             dictator.stop()
