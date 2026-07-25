@@ -45,14 +45,15 @@ final class SpeechDictator: ObservableObject {
             do {
                 try self.beginSession()
             } catch {
-                self.errorMessage = error.localizedDescription
-                self.isRecording = false
+                let message = error.localizedDescription
+                self.stop()
+                self.errorMessage = message
             }
         }
     }
 
     func stop() {
-        guard isRecording || task != nil else { return }
+        guard isRecording || task != nil || request != nil else { return }
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
         request?.endAudio()
@@ -115,7 +116,9 @@ final class SpeechDictator: ObservableObject {
                 if let result {
                     self.transcript = result.bestTranscription.formattedString
                     if result.isFinal { self.stop() }
-                } else if error != nil {
+                }
+                if let error, self.isRecording {
+                    self.errorMessage = error.localizedDescription
                     self.stop()
                 }
             }

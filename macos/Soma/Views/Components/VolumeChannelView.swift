@@ -97,6 +97,7 @@ struct ChannelControlsView: View {
                 TextField("Channel no.", text: $channel)
                     .font(Theme.mono(12))
                     .glassField()
+                    .onSubmit(go)
                 Button("Go", action: go)
                     .buttonStyle(GhostButtonStyle())
                     .disabled(channel.isEmpty)
