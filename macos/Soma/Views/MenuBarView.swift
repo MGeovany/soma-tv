@@ -1,9 +1,7 @@
 import SwiftUI
 import AppKit
 
-/// Compact remote shown from the macOS menu bar. Keeps the essentials one click
-/// away — navigation, volume, apps and a text-entry modal; the full window is
-/// for setup and everything else.
+/// Compact remote shown from the macOS menu bar.
 struct MenuBarView: View {
     @ObservedObject var vm: TVControllerViewModel
     @Environment(\.openWindow) private var openWindow
@@ -16,52 +14,13 @@ struct MenuBarView: View {
 
             ScrollView {
                 VStack(spacing: 14) {
-                    SectionCard("Connection") { headerBarContent }
+                    headerBar
+                    StatusBadge(state: vm.state)
 
                     Group {
-                        SectionCard("Navigate") {
-                            VStack(spacing: 8) {
-                                DPadView { vm.send($0) }
-                                HStack(spacing: 6) {
-                                    RemoteButton(symbol: "arrow.uturn.backward", label: "Back") { vm.send(.back) }
-                                    RemoteButton(symbol: "house.fill", label: "Home") { vm.send(.home) }
-                                    RemoteButton(symbol: "line.3.horizontal", label: "Menu") { vm.send(.menu) }
-                                }
-                            }
-                        }
-
-                        SectionCard("Media") {
-                            VStack(spacing: 6) {
-                                HStack(spacing: 6) {
-                                    RemoteButton(symbol: "backward.fill", label: "Rew") { vm.send(.rewind) }
-                                    RemoteButton(symbol: "playpause.fill", label: "Play") { vm.send(.playPause) }
-                                    RemoteButton(symbol: "forward.fill", label: "Fwd") { vm.send(.fastForward) }
-                                }
-                                HStack(spacing: 6) {
-                                    RemoteButton(symbol: "stop.fill", label: "Stop") { vm.send(.stop) }
-                                    RemoteButton(symbol: "escape", label: "Exit") { vm.send(.exit) }
-                                }
-                            }
-                        }
-
-                        SectionCard("Volume") {
-                            VolumeControlsView { vm.send($0) }
-                        }
-
-                        SectionCard("Apps") {
-                            AppsGridView(compact: true) { vm.launch($0) }
-                        }
-
-                        SectionCard("Input") {
-                            Button {
-                                showTextInput = true
-                            } label: {
-                                Label("Send text…", systemImage: "keyboard")
-                                    .font(Theme.ui(11, weight: .medium))
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(GhostButtonStyle())
-                        }
+                        controlCluster
+                        NavigationPadView(onKey: { vm.send($0) }, compact: true)
+                        utilityRow
                     }
                     .disabled(!vm.isConnected)
 
@@ -71,7 +30,6 @@ struct MenuBarView: View {
                             .foregroundColor(Theme.textMuted)
                             .lineLimit(2)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 2)
                     }
 
                     footer
@@ -80,36 +38,82 @@ struct MenuBarView: View {
             }
         }
         .foregroundColor(Theme.textPrimary)
-        .tint(Theme.accentBright)
-        .frame(width: Theme.contentPaneWidth, height: 620)
+        .tint(Theme.accent)
+        .preferredColorScheme(.light)
+        .frame(width: Theme.contentPaneWidth, height: 640)
         .fixedSize()
         .sheet(isPresented: $showTextInput) {
             TextInputModal { vm.sendText($0) }
         }
     }
 
-    private var headerBarContent: some View {
+    private var headerBar: some View {
         HStack(spacing: 8) {
-            LiveDot(color: vm.state.isConnected ? Theme.success : Theme.textSubtle)
-            Text(vm.deviceStore.selected?.displayName ?? "No device")
-                .font(Theme.ui(12, weight: .medium))
-                .lineLimit(1)
+            RemoteButton(symbol: "power", tint: .power, size: 40) {
+                if vm.isConnected { vm.powerOff() } else { vm.powerOn() }
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(vm.deviceStore.selected?.displayName ?? "No device")
+                    .font(Theme.ui(12, weight: .semibold))
+                    .lineLimit(1)
+                if !vm.state.isConnected {
+                    Text(vm.state.title)
+                        .font(Theme.caption(9))
+                        .foregroundColor(Theme.textMuted)
+                        .lineLimit(1)
+                }
+            }
+
             Spacer(minLength: 0)
-            Text(vm.state.isConnected ? "Connected" : vm.state.title)
-                .font(Theme.caption(10))
-                .foregroundColor(vm.state.isConnected ? Theme.success : Theme.textMuted)
-                .lineLimit(1)
+
+            if !vm.isConnected {
+                Button("Connect") { vm.toggleConnection() }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(vm.deviceStore.selected == nil)
+            }
         }
+    }
+
+    private var controlCluster: some View {
+        HStack(alignment: .center, spacing: 8) {
+            VolumeRocker { vm.send($0) }
+
+            VStack(spacing: 8) {
+                HStack(spacing: 6) {
+                    PillButton(symbol: "speaker.slash.fill", label: "Mute") { vm.send(.mute) }
+                    PillButton(symbol: "escape", label: "Exit") { vm.send(.exit) }
+                }
+                HStack(spacing: 6) {
+                    PillButton(symbol: "arrow.uturn.backward", label: "Back") { vm.send(.back) }
+                    PillButton(symbol: "house.fill", label: "Home") { vm.send(.home) }
+                }
+            }
+            .frame(maxWidth: .infinity)
+
+            ChannelRocker { vm.send($0) }
+        }
+        .frame(height: 138)
+    }
+
+    private var utilityRow: some View {
+        HStack(spacing: 8) {
+            RemoteButton(symbol: "keyboard", label: "Keys", size: 44) { showTextInput = true }
+            RemoteButton(symbol: "arrow.up.right.square", label: "Source", size: 44) { vm.send(.source) }
+            RemoteButton(symbol: "playpause.fill", label: "Play", size: 44) { vm.send(.playPause) }
+            RemoteButton(symbol: "line.3.horizontal", label: "Menu", size: 44) { vm.send(.menu) }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var footer: some View {
         VStack(spacing: 10) {
             Rectangle()
-                .fill(Theme.border)
+                .fill(Theme.shadowDark.opacity(0.15))
                 .frame(height: 1)
 
             HStack {
-                Button("Settings") {
+                Button("Open window") {
                     openWindow(id: "main")
                     NSApp.activate(ignoringOtherApps: true)
                 }
@@ -128,14 +132,13 @@ struct MenuBarView: View {
     }
 }
 
-/// A small modal for typing text and sending it to the TV.
 private struct TextInputModal: View {
     @Environment(\.dismiss) private var dismiss
     let onSend: (String) -> Void
 
     var body: some View {
         ZStack {
-            MinimalPanelBackground()
+            AmbientBackground()
             VStack(alignment: .leading, spacing: 14) {
                 Text("Send text")
                     .font(Theme.ui(15, weight: .semibold))
@@ -151,7 +154,8 @@ private struct TextInputModal: View {
             .padding(18)
         }
         .foregroundColor(Theme.textPrimary)
-        .tint(Theme.accentBright)
+        .tint(Theme.accent)
+        .preferredColorScheme(.light)
         .frame(width: 320)
     }
 }

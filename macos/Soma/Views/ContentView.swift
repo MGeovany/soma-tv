@@ -1,24 +1,25 @@
 import SwiftUI
 
-/// Main window shell: a narrow glass navigation rail on the left and the
-/// selected screen on the right, over the ambient background.
+/// Main window shell: a narrow neumorphic navigation rail and the selected screen.
 struct ContentView: View {
     @ObservedObject var vm: TVControllerViewModel
     @State private var section: Section = .control
 
     enum Section: String, CaseIterable, Identifiable {
-        case control, devices, settings
+        case control, apps, devices, settings
         var id: String { rawValue }
         var symbol: String {
             switch self {
             case .control:  return "av.remote"
+            case .apps:     return "square.grid.2x2"
             case .devices:  return "tv"
             case .settings: return "gearshape"
             }
         }
         var title: String {
             switch self {
-            case .control:  return "Control"
+            case .control:  return "Remote"
+            case .apps:     return "Apps"
             case .devices:  return "Devices"
             case .settings: return "Settings"
             }
@@ -35,9 +36,10 @@ struct ContentView: View {
             }
         }
         .foregroundColor(Theme.textPrimary)
-        .tint(Theme.accentBright)
+        .tint(Theme.accent)
+        .preferredColorScheme(.light)
         .frame(width: activeWindowWidth)
-        .frame(minHeight: 580, idealHeight: 620)
+        .frame(minHeight: 580, idealHeight: 640)
         .fixedSize(horizontal: true, vertical: false)
         .background(WindowWidthSync(width: activeWindowWidth))
     }
@@ -45,7 +47,7 @@ struct ContentView: View {
     private var activeContentWidth: CGFloat {
         switch section {
         case .control: Theme.contentPaneWidth
-        case .devices, .settings: Theme.wideContentPaneWidth
+        case .apps, .devices, .settings: Theme.wideContentPaneWidth
         }
     }
 
@@ -76,20 +78,23 @@ struct ContentView: View {
             section = item
         } label: {
             Image(systemName: item.symbol)
-                .font(.system(size: 16, weight: .medium))
+                .font(.system(size: 15, weight: .medium))
                 .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(selected ? .white : Theme.textMuted)
+                .foregroundStyle(selected ? Theme.accent : Theme.textMuted)
                 .frame(width: 36, height: 36)
                 .background {
                     if selected {
-                        GlassButtonBackground(cornerRadius: 10, accent: true)
-                    } else {
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(Color.white.opacity(0.04))
+                            .fill(
+                                LinearGradient(colors: [Theme.faceTop, Theme.faceBottom],
+                                               startPoint: .topLeading,
+                                               endPoint: .bottomTrailing)
+                            )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .strokeBorder(Theme.border.opacity(0.5), lineWidth: 1)
+                                    .strokeBorder(Color.white.opacity(0.9), lineWidth: 1)
                             )
+                            .softShadow()
                     }
                 }
         }
@@ -105,10 +110,33 @@ struct ContentView: View {
         Group {
             switch section {
             case .control:  RemoteControlView(vm: vm)
+            case .apps:     AppsScreen(vm: vm)
             case .devices:  DevicesView(vm: vm)
             case .settings: SettingsView(vm: vm)
             }
         }
         .frame(width: activeContentWidth)
+    }
+}
+
+private struct AppsScreen: View {
+    @ObservedObject var vm: TVControllerViewModel
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Apps")
+                    .font(Theme.heading(20, weight: .bold))
+                    .foregroundColor(Theme.textPrimary)
+
+                StatusBadge(state: vm.state)
+
+                AppsGridView { vm.launch($0) }
+                    .disabled(!vm.isConnected)
+            }
+            .padding(16)
+            .frame(maxWidth: Theme.wideColumnWidth)
+            .frame(maxWidth: .infinity)
+        }
     }
 }
