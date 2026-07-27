@@ -1,8 +1,10 @@
 import SwiftUI
+import SomaCore
 
 /// Settings: global keyboard shortcuts and the auto-off sleep timer.
 struct SettingsView: View {
     @ObservedObject var vm: TVControllerViewModel
+    @ObservedObject var hotKeys: MacHotKeyCoordinator
 
     var body: some View {
         ScrollView {
@@ -12,8 +14,8 @@ struct SettingsView: View {
                         SettingsToggleRow(
                             title: "Enable global shortcuts",
                             isOn: Binding(
-                                get: { vm.settings.globalHotKeysEnabled },
-                                set: { vm.settings.globalHotKeysEnabled = $0; vm.refreshHotKeys() }
+                                get: { hotKeys.settings.globalHotKeysEnabled },
+                                set: { hotKeys.settings.globalHotKeysEnabled = $0; hotKeys.refresh() }
                             )
                         )
 
@@ -25,14 +27,14 @@ struct SettingsView: View {
                                 SettingsShortcutRow(
                                     title: action.title,
                                     combo: Binding(
-                                        get: { vm.settings.hotKeys[action] },
-                                        set: { vm.settings.hotKeys[action] = $0; vm.refreshHotKeys() }
+                                        get: { hotKeys.settings.hotKeys[action] },
+                                        set: { hotKeys.settings.hotKeys[action] = $0; hotKeys.refresh() }
                                     )
                                 )
                             }
                         }
-                        .opacity(vm.settings.globalHotKeysEnabled ? 1 : 0.45)
-                        .disabled(!vm.settings.globalHotKeysEnabled)
+                        .opacity(hotKeys.settings.globalHotKeysEnabled ? 1 : 0.45)
+                        .disabled(!hotKeys.settings.globalHotKeysEnabled)
 
                         Text("Shortcuts work in the background. Use at least one modifier: ⌘ ⌥ ⌃ ⇧.")
                             .font(Theme.caption(10))
@@ -51,7 +53,7 @@ struct SettingsView: View {
                 }
 
                 SectionCard("About") {
-                    Text("Soma TV Remote uses Samsung's local WebSocket protocol. Unsupported features show a notice on the control screen.")
+                    Text("Soma TV Remote uses each TV's local WebSocket protocol (Samsung Tizen or LG webOS). Unsupported features show a notice on the control screen.")
                         .font(Theme.caption(11))
                         .foregroundColor(Theme.textMuted)
                         .frame(maxWidth: .infinity, alignment: .leading)

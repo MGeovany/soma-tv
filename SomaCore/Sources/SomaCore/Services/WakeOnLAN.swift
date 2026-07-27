@@ -4,10 +4,10 @@ import Foundation
 ///
 /// A magic packet is 6 bytes of 0xFF followed by the target MAC repeated 16
 /// times, broadcast over UDP. Uses only POSIX sockets (no dependencies).
-enum WakeOnLAN {
+public enum WakeOnLAN {
 
     @discardableResult
-    static func send(mac: String,
+    public static func send(mac: String,
                      broadcast: String = "255.255.255.255",
                      port: UInt16 = 9) -> Bool {
         guard let macBytes = parse(mac) else { return false }

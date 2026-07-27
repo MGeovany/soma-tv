@@ -12,16 +12,14 @@ import Foundation
 /// through closures instead of driving the UI, so the view model stays the
 /// single source of truth (and the client stays easy to reason about / test).
 @MainActor
-final class SamsungTVClient: NSObject {
+public final class SamsungTVClient: NSObject, TVClient {
 
-    /// Connection / authorization state changes.
-    var onStateChange: ((ConnectionState) -> Void)?
-    /// A freshly issued authorization token (secure connections only).
-    var onToken: ((String) -> Void)?
-    /// Non-fatal, transient notices (e.g. "app not available", "reconnecting").
-    var onMessage: ((String) -> Void)?
+    public var onStateChange: ((ConnectionState) -> Void)?
+    public var onCredential: ((String) -> Void)?
+    public var onMessage: ((String) -> Void)?
 
-    private var task: URLSessionWebSocketTask?
+    private var transport: WebSocketTransport?
+    private let transportFactory: ((URL) -> WebSocketTransport)?
     private let trustPolicy = SamsungTVTrustPolicy()
     private lazy var session: URLSession = {
         // A delegate is required to accept the TV's self-signed cert on wss.
@@ -42,9 +40,16 @@ final class SamsungTVClient: NSObject {
         didSet { onStateChange?(state) }
     }
 
+    /// `transportFactory` is a test seam — pass one to inject a fake
+    /// transport instead of opening a real socket. Production callers should
+    /// omit it.
+    public init(transportFactory: ((URL) -> WebSocketTransport)? = nil) {
+        self.transportFactory = transportFactory
+    }
+
     // MARK: - Connection lifecycle
 
-    func connect(to device: TVDevice) {
+    public func connect(to device: TVDevice) {
         let ip = device.ipAddress.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !ip.isEmpty else {
             state = .error("Enter the TV IP address")
@@ -56,12 +61,12 @@ final class SamsungTVClient: NSObject {
         openSocket()
     }
 
-    func disconnect() {
+    public func disconnect() {
         shouldReconnect = false
         reconnectTask?.cancel()
         reconnectTask = nil
         reconnectAttempts = 0
-        cancelTask()
+        cancelTransport()
         state = .disconnected
     }
 
@@ -75,34 +80,37 @@ final class SamsungTVClient: NSObject {
         let port   = device.useSecure ? 8002 : 8001
 
         var urlString = "\(scheme)://\(ip):\(port)/api/v2/channels/samsung.remote.control?name=\(encodedName)"
-        if let token = device.token, !token.isEmpty {
-            urlString += "&token=\(token)"
+        if let credential = device.credential, !credential.isEmpty {
+            urlString += "&token=\(credential)"
         }
         guard let url = URL(string: urlString) else {
             state = .error("Invalid URL")
             return
         }
 
-        cancelTask()
+        cancelTransport()
         trustPolicy.setAllowedHost(device.useSecure ? ip : nil, port: port)
-        state = (device.token?.isEmpty ?? true) ? .awaitingAuthorization : .connecting
+        state = (device.credential?.isEmpty ?? true) ? .awaitingAuthorization : .connecting
 
-        let task = session.webSocketTask(with: url)
-        self.task = task
-        task.resume()
+        let transport = transportFactory?(url) ?? URLSessionWebSocketTransport(task: session.webSocketTask(with: url))
+        self.transport = transport
         receive()
     }
 
-    private func cancelTask() {
-        task?.cancel(with: .goingAway, reason: nil)
-        task = nil
+    private func cancelTransport() {
+        transport?.cancel()
+        transport = nil
         trustPolicy.setAllowedHost(nil, port: nil)
     }
 
     // MARK: - Commands
 
-    func send(_ key: RemoteKey) {
-        guard let task, state.isConnected else {
+    public func send(_ command: RemoteCommand) {
+        guard let key = RemoteKey(command) else {
+            onMessage?("Not supported on this TV")
+            return
+        }
+        guard let transport, state.isConnected else {
             onMessage?("Not connected")
             return
         }
@@ -115,12 +123,12 @@ final class SamsungTVClient: NSObject {
                 "TypeOfRemote": "SendRemoteKey",
             ],
         ]
-        sendJSON(payload, on: task)
+        sendJSON(payload, on: transport)
     }
 
     /// Sends a string to the field currently focused on the TV.
-    func sendText(_ text: String) {
-        guard let task, state.isConnected else {
+    public func sendText(_ text: String) {
+        guard let transport, state.isConnected else {
             onMessage?("Not connected")
             return
         }
@@ -133,10 +141,10 @@ final class SamsungTVClient: NSObject {
                 "TypeOfRemote": "SendInputString",
             ],
         ]
-        sendJSON(payload, on: task)
+        sendJSON(payload, on: transport)
     }
 
-    private func sendJSON(_ payload: [String: Any], on task: URLSessionWebSocketTask) {
+    private func sendJSON(_ payload: [String: Any], on transport: WebSocketTransport) {
         guard
             let data = try? JSONSerialization.data(withJSONObject: payload),
             let json = String(data: data, encoding: .utf8)
@@ -144,7 +152,7 @@ final class SamsungTVClient: NSObject {
             onMessage?("Couldn't encode the command")
             return
         }
-        task.send(.string(json)) { [weak self] error in
+        transport.send(json) { [weak self] error in
             guard let error else { return }
             Task { @MainActor in self?.onMessage?("Send error: \(error.localizedDescription)") }
         }
@@ -154,7 +162,7 @@ final class SamsungTVClient: NSObject {
 
     /// Launches a Smart TV app by id. Reports a clear message if the TV
     /// rejects it or the app isn't installed — never fails silently.
-    func launchApp(_ app: TVApp) {
+    public func launchApp(_ app: TVApp) {
         guard let device else {
             onMessage?("Not connected")
             return
@@ -184,14 +192,14 @@ final class SamsungTVClient: NSObject {
     // MARK: - Receiving
 
     private func receive() {
-        task?.receive { [weak self] result in
-            // The completion runs off the main actor; hop back before touching
-            // any state and before scheduling the next receive.
+        transport?.receive { [weak self] result in
+            // The completion may run off the main actor; hop back before
+            // touching any state and before scheduling the next receive.
             Task { @MainActor in
                 guard let self else { return }
                 switch result {
-                case .success(let message):
-                    if case let .string(text) = message { self.handleMessage(text) }
+                case .success(let text):
+                    self.handleMessage(text)
                     self.receive() // keep listening
                 case .failure(let error):
                     self.handleFailure(error)
@@ -206,14 +214,14 @@ final class SamsungTVClient: NSObject {
         if text.contains("ms.channel.connect") {
             reconnectAttempts = 0
             state = .connected
-            extractToken(from: text)
+            extractCredential(from: text)
         } else if text.contains("ms.channel.unauthorized") {
             state = .unauthorized
         }
     }
 
     private func handleFailure(_ error: Error) {
-        task = nil
+        transport = nil
         guard shouldReconnect else {
             state = .disconnected
             return
@@ -235,21 +243,21 @@ final class SamsungTVClient: NSObject {
         }
     }
 
-    private func extractToken(from text: String) {
+    private func extractCredential(from text: String) {
         guard
             let data = text.data(using: .utf8),
             let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
             let payload = root["data"] as? [String: Any],
             let token = payload["token"] as? String
         else { return }
-        onToken?(token)
+        onCredential?(token)
     }
 }
 
 // MARK: - Self-signed certificate handling (wss)
 
 extension SamsungTVClient: URLSessionDelegate {
-    nonisolated func urlSession(
+    nonisolated public func urlSession(
         _ session: URLSession,
         didReceive challenge: URLAuthenticationChallenge,
         completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void

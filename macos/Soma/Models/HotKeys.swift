@@ -1,5 +1,6 @@
 import Carbon.HIToolbox
 import AppKit
+import SomaCore
 
 /// A recordable keyboard shortcut: a virtual key code plus Carbon modifier
 /// flags. Codable so it can be persisted, and self-describing for the UI.
@@ -86,7 +87,7 @@ enum HotKeyAction: String, CaseIterable, Identifiable, Codable {
         }
     }
 
-    var remoteKey: RemoteKey {
+    var remoteCommand: RemoteCommand {
         switch self {
         case .volumeUp:    return .volumeUp
         case .volumeDown:  return .volumeDown

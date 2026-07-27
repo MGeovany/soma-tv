@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// Connection state as a minimal inline badge.
 struct StatusBadge: View {

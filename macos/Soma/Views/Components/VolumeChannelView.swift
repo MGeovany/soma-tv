@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 struct RockerView: View {
     let label: String
@@ -61,7 +62,7 @@ private struct RockerSegmentStyle: ButtonStyle {
 }
 
 struct VolumeRocker: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     var body: some View {
         RockerView(label: "VOL", topSymbol: "plus", bottomSymbol: "minus",
@@ -71,7 +72,7 @@ struct VolumeRocker: View {
 }
 
 struct ChannelRocker: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     var body: some View {
         RockerView(label: "CH", topSymbol: "chevron.up", bottomSymbol: "chevron.down",
@@ -81,7 +82,7 @@ struct ChannelRocker: View {
 }
 
 struct ChannelControlsView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     let onChannel: (String) -> Void
 
     @State private var channel = ""
@@ -112,7 +113,7 @@ struct ChannelControlsView: View {
 }
 
 struct VolumeChannelView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     let onChannel: (String) -> Void
 
     var body: some View {

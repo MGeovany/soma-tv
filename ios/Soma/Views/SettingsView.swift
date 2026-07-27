@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// Settings: the auto-off sleep timer and app info. (Global keyboard shortcuts
 /// are macOS-only and omitted on iOS.)

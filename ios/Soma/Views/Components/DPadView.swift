@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// The three navigation styles of the reference remote.
 enum NavPadMode: String, CaseIterable, Identifiable {
@@ -26,7 +27,7 @@ enum NavPadMode: String, CaseIterable, Identifiable {
 /// Navigation area: D-pad ring, swipe trackpad or number pad, with a small
 /// sunken mode switcher underneath.
 struct NavigationPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     @State private var mode: NavPadMode = .dpad
 
@@ -49,7 +50,7 @@ struct NavigationPadView: View {
 
 /// Circular D-pad — a raised disc with four chevrons and a center OK dot.
 struct DPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     private let size: CGFloat = 228
     private let centerSize: CGFloat = 82
@@ -86,7 +87,7 @@ struct DPadView: View {
         .frame(width: size, height: size)
     }
 
-    private func arrow(_ key: RemoteKey, _ symbol: String, _ label: String) -> some View {
+    private func arrow(_ key: RemoteCommand, _ symbol: String, _ label: String) -> some View {
         Button {
             SoundEffects.shared.play(.click)
             onKey(key)
@@ -137,7 +138,7 @@ private struct DPadArrowStyle: ButtonStyle {
 
 /// Swipe surface — swipe to navigate, tap for OK.
 struct TrackpadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     var body: some View {
         RoundedRectangle(cornerRadius: Theme.radiusHero, style: .continuous)
@@ -175,7 +176,7 @@ struct TrackpadView: View {
             .accessibilityLabel("Trackpad — swipe to navigate, tap for OK")
     }
 
-    private func direction(for translation: CGSize) -> RemoteKey {
+    private func direction(for translation: CGSize) -> RemoteCommand {
         let dx = translation.width, dy = translation.height
         guard max(abs(dx), abs(dy)) > 24 else { return .ok }
         if abs(dx) > abs(dy) {
@@ -187,7 +188,7 @@ struct TrackpadView: View {
 
 /// Digit grid with Pre-Ch and Ch-List, for direct channel entry.
 struct NumberPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     private let keySize: CGFloat = 64
 
@@ -210,7 +211,7 @@ struct NumberPadView: View {
 
     private func digitKey(_ digit: Int) -> some View {
         Button {
-            if let key = RemoteKey.digit(Character("\(digit)")) { onKey(key) }
+            onKey(.digit(Character("\(digit)")))
         } label: {
             Text("\(digit)")
                 .font(Theme.ui(20, weight: .semibold))

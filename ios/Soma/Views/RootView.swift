@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// Root tab bar: Remote, Apps, Devices and Settings — the mobile shell.
 struct RootView: View {
@@ -44,7 +45,7 @@ private struct AppsScreen: View {
 
                 StatusBadge(state: vm.state)
 
-                AppsGridView { vm.launch($0) }
+                AppsGridView(brand: vm.deviceStore.selected?.brand ?? .samsung) { vm.launch($0) }
                     .disabled(!vm.isConnected)
             }
             .padding(20)
