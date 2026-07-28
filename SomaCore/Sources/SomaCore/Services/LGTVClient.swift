@@ -62,6 +62,7 @@ public final class LGTVClient: NSObject, TVClient {
     /// omit it.
     public init(transportFactory: ((URL) -> WebSocketTransport)? = nil) {
         self.transportFactory = transportFactory
+        super.init()
     }
 
     // MARK: - Connection lifecycle

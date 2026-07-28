@@ -2,7 +2,8 @@ import SwiftUI
 import SomaCore
 
 /// Manage several TVs: add, edit, select, connect and remove. The current
-/// selection and each TV's IP / token / MAC are persisted by `DeviceStore`.
+/// selection and each TV's brand / IP / pairing credential / MAC are
+/// persisted by `DeviceStore`.
 struct DevicesView: View {
     @ObservedObject var vm: TVControllerViewModel
 
@@ -10,6 +11,7 @@ struct DevicesView: View {
     @State private var newDevice = TVDevice()
     @State private var isAdding = false
     @State private var isDiscovering = false
+    @State private var pendingDiscovered: DiscoveredTV?
 
     var body: some View {
         ScrollView {
@@ -35,12 +37,20 @@ struct DevicesView: View {
         .sheet(item: $editing) { device in
             DeviceFormView(device: device) { vm.deviceStore.update($0) }
         }
-        .sheet(isPresented: $isDiscovering) {
-            DiscoverTVsView { discovered in
-                newDevice = TVDevice(name: discovered.name, brand: .lg, ipAddress: discovered.ipAddress)
-                isAdding = true
-            }
+        .sheet(isPresented: $isDiscovering, onDismiss: presentAddFormForPendingDiscovery) {
+            DiscoverTVsView { discovered in pendingDiscovered = discovered }
         }
+    }
+
+    /// Presenting the add-device sheet has to wait until the discovery sheet
+    /// has fully dismissed — flipping both `isPresented` flags in the same
+    /// tick would ask SwiftUI to present one sheet while another is still
+    /// being torn down.
+    private func presentAddFormForPendingDiscovery() {
+        guard let discovered = pendingDiscovered else { return }
+        pendingDiscovered = nil
+        newDevice = TVDevice(name: discovered.name, brand: .lg, ipAddress: discovered.ipAddress)
+        isAdding = true
     }
 
     private var header: some View {

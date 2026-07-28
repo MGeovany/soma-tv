@@ -70,6 +70,11 @@ public final class TVControllerViewModel: ObservableObject {
     }
 
     public func connect(to device: TVDevice) {
+        // Disconnect the previous client before discarding it — otherwise its
+        // socket keeps running and its (still-wired) closures can go on
+        // updating `state`/`notice` or persisting a credential onto whichever
+        // device happens to be selected once its events arrive.
+        client.disconnect()
         deviceStore.select(device)
         client = Self.makeClient(for: device.brand)
         wireClient()
