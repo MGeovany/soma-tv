@@ -1,8 +1,10 @@
 import SwiftUI
+import SomaCore
 
 /// Main window shell: a narrow neumorphic navigation rail and the selected screen.
 struct ContentView: View {
     @ObservedObject var vm: TVControllerViewModel
+    @ObservedObject var hotKeys: MacHotKeyCoordinator
     @State private var section: Section = .control
 
     enum Section: String, CaseIterable, Identifiable {
@@ -112,7 +114,7 @@ struct ContentView: View {
             case .control:  RemoteControlView(vm: vm)
             case .apps:     AppsScreen(vm: vm)
             case .devices:  DevicesView(vm: vm)
-            case .settings: SettingsView(vm: vm)
+            case .settings: SettingsView(vm: vm, hotKeys: hotKeys)
             }
         }
         .frame(width: activeContentWidth)
@@ -131,7 +133,7 @@ private struct AppsScreen: View {
 
                 StatusBadge(state: vm.state)
 
-                AppsGridView { vm.launch($0) }
+                AppsGridView(brand: vm.deviceStore.selected?.brand ?? .samsung) { vm.launch($0) }
                     .disabled(!vm.isConnected)
             }
             .padding(16)

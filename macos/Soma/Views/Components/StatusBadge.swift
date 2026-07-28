@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 struct StatusBadge: View {
     let state: ConnectionState

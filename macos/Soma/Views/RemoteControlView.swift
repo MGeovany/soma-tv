@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// The full remote — light neumorphic layout scaled for the narrow macOS pane.
 struct RemoteControlView: View {

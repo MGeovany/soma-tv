@@ -1,12 +1,17 @@
 import SwiftUI
+import SomaCore
 
 /// Manage several TVs: add, edit, select, connect and remove. The current
-/// selection and each TV's IP / token / MAC are persisted by `DeviceStore`.
+/// selection and each TV's brand / IP / pairing credential / MAC are
+/// persisted by `DeviceStore`.
 struct DevicesView: View {
     @ObservedObject var vm: TVControllerViewModel
 
     @State private var editing: TVDevice?
+    @State private var newDevice = TVDevice()
     @State private var isAdding = false
+    @State private var isDiscovering = false
+    @State private var pendingDiscovered: DiscoveredTV?
 
     var body: some View {
         ScrollView {
@@ -27,18 +32,36 @@ struct DevicesView: View {
         }
         .safeAreaInset(edge: .top) { header }
         .sheet(isPresented: $isAdding) {
-            DeviceFormView(device: TVDevice()) { vm.deviceStore.add($0) }
+            DeviceFormView(device: newDevice) { vm.deviceStore.add($0) }
         }
         .sheet(item: $editing) { device in
             DeviceFormView(device: device) { vm.deviceStore.update($0) }
         }
+        .sheet(isPresented: $isDiscovering, onDismiss: presentAddFormForPendingDiscovery) {
+            DiscoverTVsView { discovered in pendingDiscovered = discovered }
+        }
+    }
+
+    /// Presenting the add-device sheet has to wait until the discovery sheet
+    /// has fully dismissed — flipping both `isPresented` flags in the same
+    /// tick would ask SwiftUI to present one sheet while another is still
+    /// being torn down.
+    private func presentAddFormForPendingDiscovery() {
+        guard let discovered = pendingDiscovered else { return }
+        pendingDiscovered = nil
+        newDevice = TVDevice(name: discovered.name, brand: .lg, ipAddress: discovered.ipAddress)
+        isAdding = true
     }
 
     private var header: some View {
         HStack {
             Text("TVs").font(Theme.ui(20, weight: .bold))
             Spacer()
-            Button { isAdding = true } label: {
+            Button { isDiscovering = true } label: {
+                Label("Scan", systemImage: "antenna.radiowaves.left.and.right")
+            }
+            .buttonStyle(GhostButtonStyle())
+            Button { newDevice = TVDevice(); isAdding = true } label: {
                 Label("Add", systemImage: "plus")
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -75,7 +98,7 @@ struct DevicesView: View {
                 Text(device.displayName)
                     .font(Theme.ui(15, weight: .semibold))
                     .foregroundColor(Theme.textPrimary)
-                Text("\(device.ipAddress) · \(device.useSecure ? "wss" : "ws")")
+                Text("\(device.brand.displayName) · \(device.ipAddress) · \(device.useSecure ? "wss" : "ws")")
                     .font(Theme.mono(11))
                     .foregroundColor(Theme.textMuted)
             }
@@ -108,11 +131,19 @@ struct DeviceFormView: View {
                 AmbientBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
+                        Picker("Brand", selection: $device.brand) {
+                            ForEach(TVBrand.allCases) { brand in
+                                Text(brand.displayName).tag(brand)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+
                         field("Name", text: $device.name)
                         field("IP address", text: $device.ipAddress, keyboard: .numbersAndPunctuation)
                         field("MAC (for Wake-on-LAN)", text: $device.macAddress)
 
-                        Toggle("Secure connection (wss · 8002)", isOn: $device.useSecure)
+                        Toggle("Secure connection (\(securePortLabel))", isOn: $device.useSecure)
                             .font(Theme.ui(13))
                             .tint(Theme.accentBright)
                             .padding(.top, 4)
@@ -148,6 +179,106 @@ struct DeviceFormView: View {
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .glassField()
+        }
+    }
+
+    /// The secure-transport label shown next to the toggle — each brand uses
+    /// a different fixed port for its `wss://`/`ws://` remote-control socket.
+    private var securePortLabel: String {
+        switch device.brand {
+        case .samsung: return device.useSecure ? "wss · 8002" : "ws · 8001"
+        case .lg:      return device.useSecure ? "wss · 3001" : "ws · 3000"
+        }
+    }
+}
+
+/// Scans the local network for LG TVs (via SSDP) and lets the user pick one
+/// to prefill into the add-device form.
+struct DiscoverTVsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var isScanning = false
+    @State private var results: [DiscoveredTV] = []
+    let onSelect: (DiscoveredTV) -> Void
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                AmbientBackground()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Make sure the TV is powered on and on the same Wi-Fi network.")
+                            .font(Theme.caption(12))
+                            .foregroundColor(Theme.textMuted)
+
+                        if isScanning {
+                            HStack(spacing: 8) {
+                                ProgressView().controlSize(.small)
+                                Text("Scanning…")
+                                    .font(Theme.mono(13))
+                                    .foregroundColor(Theme.textMuted)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.vertical, 24)
+                        } else if results.isEmpty {
+                            Text("No LG TVs found yet.")
+                                .font(Theme.mono(13))
+                                .foregroundColor(Theme.textMuted)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 24)
+                        } else {
+                            VStack(spacing: 8) {
+                                ForEach(results) { tv in
+                                    Button {
+                                        onSelect(tv)
+                                        dismiss()
+                                    } label: {
+                                        HStack {
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(tv.name)
+                                                    .font(Theme.ui(15, weight: .semibold))
+                                                    .foregroundColor(Theme.textPrimary)
+                                                Text(tv.ipAddress)
+                                                    .font(Theme.mono(11))
+                                                    .foregroundColor(Theme.textMuted)
+                                            }
+                                            Spacer()
+                                            Image(systemName: "plus.circle.fill")
+                                                .foregroundColor(Theme.accentBright)
+                                        }
+                                        .padding(12)
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .glassCard()
+                                }
+                            }
+                        }
+
+                        Button("Scan again") { scan() }
+                            .buttonStyle(GhostButtonStyle())
+                            .disabled(isScanning)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .padding(18)
+                }
+            }
+            .navigationTitle("Scan for LG TVs")
+            .navigationBarTitleDisplayMode(.inline)
+            .preferredColorScheme(.light)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
+        }
+        .task { scan() }
+    }
+
+    private func scan() {
+        isScanning = true
+        Task {
+            results = await SSDPDiscovery.scan()
+            isScanning = false
         }
     }
 }

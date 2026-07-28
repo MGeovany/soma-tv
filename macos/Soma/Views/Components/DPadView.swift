@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 enum NavPadMode: String, CaseIterable, Identifiable {
     case dpad, trackpad, numpad
@@ -23,7 +24,7 @@ enum NavPadMode: String, CaseIterable, Identifiable {
 }
 
 struct NavigationPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     var compact: Bool = false
 
     @State private var mode: NavPadMode = .dpad
@@ -48,7 +49,7 @@ struct NavigationPadView: View {
 }
 
 struct DPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     var compact: Bool = false
 
     private var size: CGFloat { compact ? 188 : 210 }
@@ -87,7 +88,7 @@ struct DPadView: View {
         .frame(width: size, height: size)
     }
 
-    private func arrow(_ key: RemoteKey, _ symbol: String, _ shortcut: KeyEquivalent,
+    private func arrow(_ key: RemoteCommand, _ symbol: String, _ shortcut: KeyEquivalent,
                        _ label: LocalizedStringKey) -> some View {
         Button {
             SoundEffects.shared.play(.click)
@@ -138,7 +139,7 @@ private struct DPadArrowStyle: ButtonStyle {
 }
 
 struct TrackpadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     var compact: Bool = false
 
     var body: some View {
@@ -177,7 +178,7 @@ struct TrackpadView: View {
             .accessibilityLabel("Trackpad — drag to navigate, click for OK")
     }
 
-    private func direction(for translation: CGSize) -> RemoteKey {
+    private func direction(for translation: CGSize) -> RemoteCommand {
         let dx = translation.width, dy = translation.height
         guard max(abs(dx), abs(dy)) > 20 else { return .ok }
         if abs(dx) > abs(dy) {
@@ -188,7 +189,7 @@ struct TrackpadView: View {
 }
 
 struct NumberPadView: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
     var compact: Bool = false
 
     private var keySize: CGFloat { compact ? 48 : 54 }
@@ -212,7 +213,7 @@ struct NumberPadView: View {
 
     private func digitKey(_ digit: Int) -> some View {
         Button {
-            if let key = RemoteKey.digit(Character("\(digit)")) { onKey(key) }
+            onKey(.digit(Character("\(digit)")))
         } label: {
             Text("\(digit)")
                 .font(Theme.ui(compact ? 16 : 18, weight: .semibold))

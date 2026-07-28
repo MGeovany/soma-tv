@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// The full remote — light neumorphic layout: power + device up top, VOL/CH
 /// rockers around the system pills, a switchable navigation pad and a row of

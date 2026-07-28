@@ -5,7 +5,7 @@ import SwiftUI
 /// The view layer never inspects raw socket state — it only reads this enum,
 /// so connection, authorization and error conditions are always shown clearly
 /// instead of failing silently.
-enum ConnectionState: Equatable {
+public enum ConnectionState: Equatable {
     case disconnected
     case connecting
     case awaitingAuthorization
@@ -13,7 +13,7 @@ enum ConnectionState: Equatable {
     case unauthorized
     case error(String)
 
-    var title: String {
+    public var title: String {
         switch self {
         case .disconnected:          return "Disconnected"
         case .connecting:            return "Connecting…"
@@ -24,7 +24,7 @@ enum ConnectionState: Equatable {
         }
     }
 
-    var symbolName: String {
+    public var symbolName: String {
         switch self {
         case .disconnected:                        return "tv.slash"
         case .connecting, .awaitingAuthorization:  return "dot.radiowaves.left.and.right"
@@ -34,7 +34,7 @@ enum ConnectionState: Equatable {
         }
     }
 
-    var tint: Color {
+    public var tint: Color {
         switch self {
         case .connected:                           return .green
         case .connecting, .awaitingAuthorization:  return .orange
@@ -43,10 +43,10 @@ enum ConnectionState: Equatable {
         }
     }
 
-    var isConnected: Bool { self == .connected }
+    public var isConnected: Bool { self == .connected }
 
     /// True while a connection attempt is in progress (show a spinner).
-    var isBusy: Bool {
+    public var isBusy: Bool {
         switch self {
         case .connecting, .awaitingAuthorization: return true
         default:                                  return false

@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 import AppKit
 
 /// Compact remote shown from the macOS menu bar.

@@ -8,20 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		1A0000000000000000000001 /* SomaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000001 /* SomaApp.swift */; };
-		AA0000000000000000000010 /* TVDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000010 /* TVDevice.swift */; };
-		AA0000000000000000000011 /* RemoteKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* RemoteKey.swift */; };
-		AA0000000000000000000012 /* TVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* TVApp.swift */; };
-		AA0000000000000000000013 /* ConnectionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* ConnectionState.swift */; };
 		AA0000000000000000000014 /* HotKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000014 /* HotKeys.swift */; };
-		AA0000000000000000000015 /* SamsungTVClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* SamsungTVClient.swift */; };
-		AA0000000000000000000016 /* DeviceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000016 /* DeviceStore.swift */; };
-		AA0000000000000000000028 /* SoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000028 /* SoundEffects.swift */; };
 		AA0000000000000000000017 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000017 /* SettingsStore.swift */; };
-		AA0000000000000000000018 /* WakeOnLAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000018 /* WakeOnLAN.swift */; };
-		AA0000000000000000000019 /* SleepTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000019 /* SleepTimer.swift */; };
-		AA0000000000000000000029 /* SpeechDictator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000029 /* SpeechDictator.swift */; };
 		AA000000000000000000001A /* GlobalHotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001A /* GlobalHotKeyManager.swift */; };
-		AA000000000000000000001B /* TVControllerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001B /* TVControllerViewModel.swift */; };
 		AA000000000000000000001C /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001C /* MenuBarView.swift */; };
 		AA000000000000000000001D /* RemoteControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001D /* RemoteControlView.swift */; };
 		AA000000000000000000001E /* DevicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000001E /* DevicesView.swift */; };
@@ -34,10 +23,14 @@
 		AA0000000000000000000025 /* TextInputBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000025 /* TextInputBar.swift */; };
 		AA0000000000000000000026 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000026 /* ShortcutRecorder.swift */; };
 		AA0000000000000000000027 /* WindowWidthSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000027 /* WindowWidthSync.swift */; };
+		AA0000000000000000000028 /* SoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000028 /* SoundEffects.swift */; };
+		AA0000000000000000000029 /* SpeechDictator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000029 /* SpeechDictator.swift */; };
 		AA0000000000000000000030 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000030 /* Theme.swift */; };
 		AA0000000000000000000031 /* GlassStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000031 /* GlassStyle.swift */; };
 		AA0000000000000000000032 /* Buttons.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000032 /* Buttons.swift */; };
 		AA00000000000000000000BB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000000BB /* ContentView.swift */; };
+		AC69EBB757CDBADEDF62BF9F /* MacHotKeyCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AA23E48E9E26F3C14152BCA /* MacHotKeyCoordinator.swift */; };
+		E471E722356A8139F23F6B32 /* SomaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8160EA9431B3F19A949CB687 /* SomaCore */; };
 		EE0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF0000000000000000000001 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -46,20 +39,10 @@
 		1B0000000000000000000004 /* Soma.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Soma.entitlements; sourceTree = "<group>"; };
 		1B0000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1B0000000000000000000006 /* Soma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Soma.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		BB0000000000000000000010 /* TVDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDevice.swift; sourceTree = "<group>"; };
-		BB0000000000000000000011 /* RemoteKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteKey.swift; sourceTree = "<group>"; };
-		BB0000000000000000000012 /* TVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVApp.swift; sourceTree = "<group>"; };
-		BB0000000000000000000013 /* ConnectionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionState.swift; sourceTree = "<group>"; };
+		3AA23E48E9E26F3C14152BCA /* MacHotKeyCoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacHotKeyCoordinator.swift; sourceTree = "<group>"; };
 		BB0000000000000000000014 /* HotKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeys.swift; sourceTree = "<group>"; };
-		BB0000000000000000000015 /* SamsungTVClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamsungTVClient.swift; sourceTree = "<group>"; };
-		BB0000000000000000000029 /* SpeechDictator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechDictator.swift; sourceTree = "<group>"; };
-		BB0000000000000000000016 /* DeviceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceStore.swift; sourceTree = "<group>"; };
-		BB0000000000000000000028 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
 		BB0000000000000000000017 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
-		BB0000000000000000000018 /* WakeOnLAN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeOnLAN.swift; sourceTree = "<group>"; };
-		BB0000000000000000000019 /* SleepTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimer.swift; sourceTree = "<group>"; };
 		BB000000000000000000001A /* GlobalHotKeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKeyManager.swift; sourceTree = "<group>"; };
-		BB000000000000000000001B /* TVControllerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVControllerViewModel.swift; sourceTree = "<group>"; };
 		BB000000000000000000001C /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		BB000000000000000000001D /* RemoteControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlView.swift; sourceTree = "<group>"; };
 		BB000000000000000000001E /* DevicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesView.swift; sourceTree = "<group>"; };
@@ -72,6 +55,8 @@
 		BB0000000000000000000025 /* TextInputBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputBar.swift; sourceTree = "<group>"; };
 		BB0000000000000000000026 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
 		BB0000000000000000000027 /* WindowWidthSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowWidthSync.swift; sourceTree = "<group>"; };
+		BB0000000000000000000028 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
+		BB0000000000000000000029 /* SpeechDictator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechDictator.swift; sourceTree = "<group>"; };
 		BB0000000000000000000030 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		BB0000000000000000000031 /* GlassStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassStyle.swift; sourceTree = "<group>"; };
 		BB0000000000000000000032 /* Buttons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buttons.swift; sourceTree = "<group>"; };
@@ -84,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E471E722356A8139F23F6B32 /* SomaCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -105,7 +91,6 @@
 				CC0000000000000000000006 /* Theme */,
 				CC0000000000000000000001 /* Models */,
 				CC0000000000000000000002 /* Services */,
-				CC0000000000000000000003 /* ViewModels */,
 				CC0000000000000000000004 /* Views */,
 				FF0000000000000000000001 /* Assets.xcassets */,
 				1B0000000000000000000004 /* Soma.entitlements */,
@@ -125,10 +110,6 @@
 		CC0000000000000000000001 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				BB0000000000000000000010 /* TVDevice.swift */,
-				BB0000000000000000000011 /* RemoteKey.swift */,
-				BB0000000000000000000012 /* TVApp.swift */,
-				BB0000000000000000000013 /* ConnectionState.swift */,
 				BB0000000000000000000014 /* HotKeys.swift */,
 			);
 			path = Models;
@@ -137,24 +118,13 @@
 		CC0000000000000000000002 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				BB0000000000000000000015 /* SamsungTVClient.swift */,
-				BB0000000000000000000016 /* DeviceStore.swift */,
 				BB0000000000000000000017 /* SettingsStore.swift */,
-				BB0000000000000000000018 /* WakeOnLAN.swift */,
-				BB0000000000000000000019 /* SleepTimer.swift */,
 				BB000000000000000000001A /* GlobalHotKeyManager.swift */,
 				BB0000000000000000000028 /* SoundEffects.swift */,
 				BB0000000000000000000029 /* SpeechDictator.swift */,
+				3AA23E48E9E26F3C14152BCA /* MacHotKeyCoordinator.swift */,
 			);
 			path = Services;
-			sourceTree = "<group>";
-		};
-		CC0000000000000000000003 /* ViewModels */ = {
-			isa = PBXGroup;
-			children = (
-				BB000000000000000000001B /* TVControllerViewModel.swift */,
-			);
-			path = ViewModels;
 			sourceTree = "<group>";
 		};
 		CC0000000000000000000004 /* Views */ = {
@@ -211,6 +181,9 @@
 			dependencies = (
 			);
 			name = Soma;
+			packageProductDependencies = (
+				8160EA9431B3F19A949CB687 /* SomaCore */,
+			);
 			productName = Soma;
 			productReference = 1B0000000000000000000006 /* Soma.app */;
 			productType = "com.apple.product-type.application";
@@ -239,6 +212,9 @@
 				Base,
 			);
 			mainGroup = 1C0000000000000000000001;
+			packageReferences = (
+				55703E386BD4D0F22CEC2FAE /* XCLocalSwiftPackageReference "SomaCore" */,
+			);
 			productRefGroup = 1C0000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -268,20 +244,11 @@
 				AA0000000000000000000030 /* Theme.swift in Sources */,
 				AA0000000000000000000031 /* GlassStyle.swift in Sources */,
 				AA0000000000000000000032 /* Buttons.swift in Sources */,
-				AA0000000000000000000010 /* TVDevice.swift in Sources */,
-				AA0000000000000000000011 /* RemoteKey.swift in Sources */,
-				AA0000000000000000000012 /* TVApp.swift in Sources */,
-				AA0000000000000000000013 /* ConnectionState.swift in Sources */,
 				AA0000000000000000000014 /* HotKeys.swift in Sources */,
-				AA0000000000000000000015 /* SamsungTVClient.swift in Sources */,
-				AA0000000000000000000016 /* DeviceStore.swift in Sources */,
 				AA0000000000000000000028 /* SoundEffects.swift in Sources */,
 				AA0000000000000000000017 /* SettingsStore.swift in Sources */,
-				AA0000000000000000000018 /* WakeOnLAN.swift in Sources */,
-				AA0000000000000000000019 /* SleepTimer.swift in Sources */,
 				AA0000000000000000000029 /* SpeechDictator.swift in Sources */,
 				AA000000000000000000001A /* GlobalHotKeyManager.swift in Sources */,
-				AA000000000000000000001B /* TVControllerViewModel.swift in Sources */,
 				AA00000000000000000000BB /* ContentView.swift in Sources */,
 				AA000000000000000000001C /* MenuBarView.swift in Sources */,
 				AA000000000000000000001D /* RemoteControlView.swift in Sources */,
@@ -295,6 +262,7 @@
 				AA0000000000000000000025 /* TextInputBar.swift in Sources */,
 				AA0000000000000000000026 /* ShortcutRecorder.swift in Sources */,
 				AA0000000000000000000027 /* WindowWidthSync.swift in Sources */,
+				AC69EBB757CDBADEDF62BF9F /* MacHotKeyCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -477,6 +445,21 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		55703E386BD4D0F22CEC2FAE /* XCLocalSwiftPackageReference "SomaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../SomaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8160EA9431B3F19A949CB687 /* SomaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 55703E386BD4D0F22CEC2FAE /* XCLocalSwiftPackageReference "SomaCore" */;
+			productName = SomaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1E0000000000000000000001 /* Project object */;
 }

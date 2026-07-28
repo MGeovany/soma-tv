@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 
 /// Vertical soft-UI rocker — one raised capsule with a key at each end and a
 /// label in the middle (the VOL / CH rockers of the reference remote).
@@ -64,7 +65,7 @@ private struct RockerSegmentStyle: ButtonStyle {
 
 /// Volume rocker: + / VOL / −.
 struct VolumeRocker: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     var body: some View {
         RockerView(label: "VOL", topSymbol: "plus", bottomSymbol: "minus",
@@ -75,7 +76,7 @@ struct VolumeRocker: View {
 
 /// Channel rocker: ∧ / CH / ∨.
 struct ChannelRocker: View {
-    let onKey: (RemoteKey) -> Void
+    let onKey: (RemoteCommand) -> Void
 
     var body: some View {
         RockerView(label: "CH", topSymbol: "chevron.up", bottomSymbol: "chevron.down",

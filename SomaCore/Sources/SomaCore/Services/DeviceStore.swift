@@ -4,56 +4,57 @@ import Combine
 /// Persists the list of configured TVs and the current selection to
 /// `UserDefaults` as JSON. Single responsibility: storage of devices.
 @MainActor
-final class DeviceStore: ObservableObject {
-    @Published private(set) var devices: [TVDevice] = []
-    @Published private(set) var selectedID: UUID?
+public final class DeviceStore: ObservableObject {
+    @Published public private(set) var devices: [TVDevice] = []
+    @Published public private(set) var selectedID: UUID?
 
     private let defaults: UserDefaults
     private let devicesKey = "soma.devices"
     private let selectionKey = "soma.selectedDevice"
 
-    init(defaults: UserDefaults = .standard) {
+    public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         load()
     }
 
     /// The active device, falling back to the first one if the stored
     /// selection is missing.
-    var selected: TVDevice? {
+    public var selected: TVDevice? {
         if let selectedID, let match = devices.first(where: { $0.id == selectedID }) {
             return match
         }
         return devices.first
     }
 
-    func add(_ device: TVDevice) {
+    public func add(_ device: TVDevice) {
         devices.append(device)
         if selectedID == nil { selectedID = device.id }
         save()
     }
 
-    func update(_ device: TVDevice) {
+    public func update(_ device: TVDevice) {
         guard let index = devices.firstIndex(where: { $0.id == device.id }) else { return }
         devices[index] = device
         save()
     }
 
-    func remove(_ device: TVDevice) {
+    public func remove(_ device: TVDevice) {
         devices.removeAll { $0.id == device.id }
         if selectedID == device.id { selectedID = devices.first?.id }
         save()
     }
 
-    func select(_ device: TVDevice) {
+    public func select(_ device: TVDevice) {
         selectedID = device.id
         save()
     }
 
-    /// Persist a freshly issued auth token onto a device.
-    func updateToken(_ token: String, for id: UUID) {
+    /// Persist a freshly issued pairing credential (Samsung token or LG
+    /// client-key) onto a device.
+    public func updateCredential(_ credential: String, for id: UUID) {
         guard let index = devices.firstIndex(where: { $0.id == id }) else { return }
-        guard devices[index].token != token else { return }
-        devices[index].token = token
+        guard devices[index].credential != credential else { return }
+        devices[index].credential = credential
         save()
     }
 

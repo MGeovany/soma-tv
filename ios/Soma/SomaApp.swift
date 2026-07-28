@@ -1,4 +1,5 @@
 import SwiftUI
+import SomaCore
 import UIKit
 
 @main
